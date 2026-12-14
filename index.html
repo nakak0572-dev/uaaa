@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>これであなたも一流一般人！！</title>
+<style>
+:root {
+  --pink: #ff7096;
+  --ink: #383044;
+  --cream: #fff1d9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px 12px 32px;
+  background: #fff8ed;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+.app {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 14px;
+  background: var(--cream);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px #6e4d2718;
+}
+.hero {
+  background: var(--pink);
+  border-radius: 17px;
+  text-align: center;
+  padding: 22px 12px;
+  color: white;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(25px, 6vw, 34px);
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 900;
+}
+.hero h1 span {
+  display: block;
+  color: #ffe66d;
+}
+.trophy { font-size: 35px; margin: 8px 0 2px; }
+.tagline { font-size: 13px; margin: 0; }
+h2 { font-size: 19px; margin: 8px 0 14px; }
+
+.category {
+  width: 100%;
+  border: 0;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 9px 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform .12s;
+}
+.category:active, .option:active {
+  transform: scale(.99);
+}
+.category .emoji { font-size: 30px; }
+.category .desc { flex: 1; font-weight: 800; }
+.category small {
+  display: block;
+  color: #666;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.category .arrow { font-size: 23px; }
+.blue { background: #d8ecff; }
+.green { background: #ddf5e4; }
+.orange { background: #ffe8c5; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.pill {
+  background: #dceeff;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.score { font-weight: 800; }
+
+.progress {
+  height: 9px;
+  background: #e8ded0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--pink);
+  width: 20%;
+  transition: width .2s;
+}
+.qcount {
+  font-size: 12px;
+  color: #777;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+.question-card {
+  background: white;
+  border-radius: 17px;
+  padding: 17px;
+}
+.question {
+  font-size: 20px;
+  line-height: 1.55;
+  margin: 0 0 17px;
+  font-weight: 800;
+}
+.option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid #eae4dc;
+  border-radius: 12px;
+  padding: 13px 12px;
+  margin: 9px 0;
+  background: #fff6e9;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.letter {
+  flex: 0 0 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffdf9c;
+  font-size: 13px;
+}
+.option .opt-text { flex: 1; }
+.option.correct {
+  background: #ddf5e4;
+  border: 2px solid #51bb72;
+}
+.option.wrong {
+  background: #ffe0e5;
+  border: 2px solid #e97890;
+}
+.mark { font-size: 19px; }
+.explanation {
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #e1f6e6;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.explanation.wrong { background: #fff0e6; }
+.explanation strong {
+  display: block;
+  margin-bottom: 4px;
+}
+button:disabled { cursor: default; }
+.action {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 15px;
+  background: var(--pink);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 14px;
+}
+.action.secondary {
+  background: transparent;
+  color: #5c5361;
+  border: 1px solid #cfc3b6;
+}
+.result {
+  text-align: center;
+  padding: 15px 4px 8px;
+}
+.result .big { font-size: 48px; }
+.result h2 {
+  font-size: 25px;
+  margin: 6px 0;
+}
+.result .points {
+  font-size: 30px;
+  color: #ff6388;
+  font-weight: 900;
+  margin: 7px;
+}
+.rank {
+  font-size: 25px;
+  font-weight: 900;
+}
+.divider {
+  border: 0;
+  border-top: 1px solid #e5d7c5;
+  margin: 20px 0 13px;
+}
+.footer { font-size: 14px; line-height: 1.9; }
+.hidden { display: none; }
+
+@media(min-width:600px) {
+  body { padding-top: 30px; }
+  .app { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<main class="app">
+
+<header class="hero">
+  <h1>
+    これであなたも
+    <span>一流一般人！！</span>
+  </h1>
+  <div class="trophy">🏆 🌈 🎯</div>
+  <p class="tagline">珍雑学クイズに挑戦！</p>
+</header>
+
+<section id="menu">
+  <h2>挑戦するジャンルを選んでね！</h2>
+
+  <button class="category blue" data-category="0">
+    <span class="emoji">⚽</span>
+    <span class="desc">
+      スポーツ珍プレー
+      <small>全5問・3択</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <button class="category green" data-category="1">
+    <span class="emoji">🐼</span>
+    <span class="desc">
+      動物のおもしろ雑学
+      <small>全5問・3択</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+
+  <button class="category orange" data-category="2">
+    <span class="emoji">🍈</span>
+    <span class="desc">
+      特産品・全国2位クイズ
+      <small>全5問・3択</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
+</section>
+
+<section id="quiz" class="hidden">
+
+  <div class="row">
+    <span class="pill" id="category-label"></span>
+    <span class="score" id="score-label">⭐ 0 点</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <p class="qcount" id="qcount">QUESTION 1 / 5</p>
+
+  <div class="question-card">
+    <h2 class="question" id="question"></h2>
+    <div id="options"></div>
+    <div id="feedback" class="hidden"></div>
+    <button id="next" class="action hidden">
+      次の問題へ →
+    </button>
+  </div>
+
+  <button id="back" class="action secondary">
+    ジャンル選択に戻る
+  </button>
+</section>
+
+<section id="result" class="hidden">
+  <div class="result">
+    <div class="big" id="result-emoji"></div>
+    <h2 id="result-title"></h2>
+    <div class="points" id="result-score"></div>
+    <div class="rank" id="result-percent"></div>
+  </div>
+
+  <button id="again" class="action">
+    🔄 もう一度挑戦
+  </button>
+
+  <button id="choose" class="action secondary">
+    ジャンル選択へ
+  </button>
+</section>
+
+<hr class="divider">
+
+<div class="footer">
+  <strong>🏅 称号判定</strong><br>
+  0問：🌱 まだまだこれから！<br>
+  1問：📚 勉強不足<br>
+  2〜4問：🏆 一般人<br>
+  5問：👑 一流一般人！！
+</div>
+
+</main>
+
+<script>
+"use strict";
+
+const sets = [
+
+{
+ name:"スポーツ珍プレー",
+ emoji:"⚽",
+ qs:[
+  [
+   "ゴルフで選手のボールが観客の膝の上に着地したら？",
+   ["観客の膝からプレーした","ボールを打ち直した","記念ボールとして贈った"],
+   0,
+   "実際に観客の膝の上にボールが止まる珍事がありました。"
+  ],
+  [
+   "野球で外野手の頭にボールが当たってホームランになった選手は？",
+   ["ホセ・カンセコ","イチロー","松井秀喜"],
+   0,
+   "カンセコの頭に当たった打球がスタンドに入りました。"
+  ],
+  [
+   "試合中に飛んできたコウモリを捕まえたNBA選手は？",
+   ["マイケル・ジョーダン","マヌ・ジノビリ","レブロン・ジェームズ"],
+   1,
+   "ジノビリは試合中にコウモリを捕まえたことがあります。"
+  ],
+  [
+   "NFLのボー・ジャクソンが得点後に走っていった場所は？",
+   ["観客席","トンネル","審判室"],
+   1,
+   "勢い余ってトンネルまで走った珍プレーです。"
+  ],
+  [
+   "サッカーの試合でピッチに乱入することがあるのは？",
+   ["動物","時計","芝生"],
+   0,
+   "動物が乱入して試合が中断することがあります。"
+  ]
+ ]
+},
+
+{
+ name:"動物のおもしろ雑学",
+ emoji:"🐼",
+ qs:[
+  [
+   "ウォンバットのフンの意外な特徴は？",
+   ["四角い","星形","三角形"],
+   0,
+   "ウォンバットのフンは立方体のような形です。"
+  ],
+  [
+   "ナマケモノが地上で動くときの特徴は？",
+   ["とても速い","かなりゆっくり","後ろ向きだけ"],
+   1,
+   "地上では特に動きがゆっくりです。"
+  ],
+  [
+   "フラミンゴの体がピンク色なのはなぜ？",
+   ["生まれつき","食べ物の色素","日焼け"],
+   1,
+   "エサに含まれる色素が羽の色に影響します。"
+  ],
+  [
+   "カタツムリの歯の特徴は？",
+   ["何千本もある","1本だけ","歯がない"],
+   0,
+   "細かい歯が並ぶ歯舌を持っています。"
+  ],
+  [
+   "コアラの指紋は何に似ている？",
+   ["人間の指紋","犬の鼻紋","鳥の足跡"],
+   0,
+   "人間の指紋と非常によく似ています。"
+  ]
+ ]
+},
+
+{
+ name:"特産品・全国2位クイズ",
+ emoji:"🍈",
+ qs:[
+  [
+   "青森県の代表的な全国2位の農産物は？",
+   ["りんご","にんにく","ごぼう"],
+   1,
+   "青森県はにんにくの有力な産地です。"
+  ],
+  [
+   "福島県の代表的な全国2位の農産物は？",
+   ["きゅうり","桃","梨"],
+   0,
+   "福島県はきゅうりの有力な産地です。"
+  ],
+  [
+   "全国有数の西洋なしの産地として知られる県は？",
+   ["山形県","沖縄県","高知県"],
+   0,
+   "山形県は西洋なしの有名な産地です。"
+  ],
+  [
+   "栃木県の全国上位の農産物は？",
+   ["いちご","にら","かんぴょう"],
+   1,
+   "栃木県はにらの主要産地です。"
+  ],
+  [
+   "愛知県の全国上位の農産物は？",
+   ["キャベツ","米","りんご"],
+   0,
+   "愛知県はキャベツの主要産地です。"
+  ]
+ ]
+}
+
+];
+
+let category = -1;
+let number = 0;
+let score = 0;
+let selected = -1;
+
+const $ = id => document.getElementById(id);
+
+function show(section) {
+  ["menu","quiz","result"].forEach(id => {
+    $(id).classList.toggle("hidden", id !== section);
+  });
+}
+
+function start(index) {
+  category = index;
+  number = 0;
+  score = 0;
+  selected = -1;
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+
+  const q = sets[category].qs[number];
+  selected = -1;
+
+  $("category-label").textContent =
+    sets[category].emoji + " " + sets[category].name;
+
+  $("score-label").textContent = "⭐ " + score + " 点";
+
+  $("progress").style.width = ((number + 1) * 20) + "%";
+
+  $("qcount").textContent =
+    "QUESTION " + (number + 1) + " / 5";
+
+  $("question").textContent = q[0];
+
+  $("feedback").className = "hidden";
+  $("feedback").innerHTML = "";
+
+  $("next").classList.add("hidden");
+
+  $("next").textContent =
+    number === 4 ? "結果を見る 🏆" : "次の問題へ →";
+
+  $("options").innerHTML = "";
+
+  q[1].forEach((option, index) => {
+
+    const button = document.createElement("button");
+    button.className = "option";
+
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = ["A","B","C"][index];
+
+    const text = document.createElement("span");
+    text.className = "opt-text";
+    text.textContent = option;
+
+    button.append(letter, text);
+
+    button.addEventListener("click", () => answer(index));
+
+    $("options").append(button);
+  });
+}
+
+function answer(index) {
+
+  if (selected !== -1) return;
+
+  selected = index;
+
+  const q = sets[category].qs[number];
+  const buttons = [...$("options").children];
+  const correct = q[2];
+
+  buttons.forEach((button, i) => {
+
+    button.disabled = true;
+
+    if (i === correct) {
+
+      button.classList.add("correct");
+
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = "✓";
+
+      button.append(mark);
+
+    } else if (i === index) {
+
+      button.classList.add("wrong");
+
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = "✕";
+
+      button.append(mark);
+    }
+  });
+
+  const isCorrect = index === correct;
+
+  if (isCorrect) score++;
+
+  $("score-label").textContent = "⭐ " + score + " 点";
+
+  $("feedback").className =
+    "explanation" + (isCorrect ? "" : " wrong");
+
+  $("feedback").innerHTML =
+    "<strong>" +
+    (isCorrect ? "🎉 大正解！！" : "😢 おしい！") +
+    "</strong>" +
+    "<div>正解：" + q[1][correct] + "</div>" +
+    "<div>" + q[3] + "</div>";
+
+  $("next").classList.remove("hidden");
+}
+
+function finish() {
+
+  const title =
+    score === 5 ? "一流一般人！！" :
+    score >= 2 ? "一般人" :
+    score === 1 ? "勉強不足" :
+    "まだまだこれから！";
+
+  $("result-emoji").textContent =
+    score === 5 ? "👑" :
+    score >= 2 ? "🏆" :
+    score === 1 ? "📚" : "🌱";
+
+  $("result-title").textContent = title;
+
+  $("result-score").textContent =
+    score + " / 5 問正解";
+
+  $("result-percent").textContent =
+    (score * 20) + "%";
+
+  show("result");
+}
+
+document.querySelectorAll("[data-category]")
+.forEach(button => {
+  button.addEventListener("click", () => {
+    start(Number(button.dataset.category));
+  });
+});
+
+$("next").addEventListener("click", () => {
+
+  if (number === 4) {
+    finish();
+  } else {
+    number++;
+    renderQuestion();
+  }
+});
+
+$("back").addEventListener("click", () => show("menu"));
+
+$("again").addEventListener("click", () => start(category));
+
+$("choose").addEventListener("click", () => show("menu"));
+
+</script>
+</body>
+</html>
